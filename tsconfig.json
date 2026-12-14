@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "types": ["bun"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "allowJs": true,
+    "checkJs": false,
+    "target": "ESNext",
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "allowImportingTsExtensions": true,
+    "rootDir": "./src",
+    "outDir": "./publish/microui-js"
+  },
+  "include": ["./src/*.ts"],
+  "exclude": [
+    "CPPCanvas",
+    "node_modules"
+  ]
+}

@@ -1,2 +1,6 @@
-/src/microui.c
-/src/microui.h
+*.c
+*.h
+node_modules
+publish/*
+package.json
+bun.lock
