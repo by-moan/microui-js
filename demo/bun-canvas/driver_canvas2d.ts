@@ -1,6 +1,8 @@
+import { CanvasRenderingContext2D } from "@buncanvas/core";
 import { mu_Backend_Driver, MU_COMMAND, MU_ICON, mu_input_keydown, mu_input_keyup, mu_input_mousedown, mu_input_mousemove, mu_input_mouseup, mu_input_scroll, mu_input_text, MU_KEY, mu_Context_t, MU_MOUSE } from "../../src"
 
-export const FONT = "15px GoogleSansCode Nerd Font";
+export const LINE_H = 15;
+export const FONT = `${LINE_H}px GoogleSansCode Nerd Font`;
 const UNCLIPPED = { x: 0, y: 0, w: 0x1000000, h: 0x1000000 };
 
 /* microui's icons are just atlas indices (1..4). Substituting primitives keeps
@@ -112,7 +114,7 @@ export class CanvasMuDriver extends mu_Backend_Driver {
         if (!super.render(ctx)) return false;
         let clip = UNCLIPPED;
     
-        const isUnclipped =
+        let isUnclipped =
             clip.x === UNCLIPPED.x && clip.y === UNCLIPPED.y &&
             clip.w === UNCLIPPED.w && clip.h === UNCLIPPED.h;
     
@@ -122,6 +124,8 @@ export class CanvasMuDriver extends mu_Backend_Driver {
             switch (cmd.base.type) {
                 case MU_COMMAND.MU_COMMAND_CLIP:
                     clip = cmd.clip.rect;
+                    isUnclipped = clip.x === UNCLIPPED.x && clip.y === UNCLIPPED.y &&
+                        clip.w === UNCLIPPED.w && clip.h === UNCLIPPED.h;
                     break;
     
                 case MU_COMMAND.MU_COMMAND_RECT: {

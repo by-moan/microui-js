@@ -17,7 +17,7 @@ const canvas = new Canvas(1000,1000);
 window.append(canvas)
 const g = canvas.getContext("2d",{pipeline:"batched"})!;
 
-const LINE_H = 10;
+const LINE_H = 15;
 
 function resize() {
 	canvas.width = window.innerWidth

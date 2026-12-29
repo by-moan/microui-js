@@ -12,7 +12,7 @@ const canvas = document.createElement("canvas");
 document.body.appendChild(canvas)
 const g = canvas.getContext("2d");
 
-const LINE_H = 10;
+const LINE_H = 15;
 
 function resize() {
     canvas.width = window.innerWidth
@@ -71,7 +71,7 @@ function frame() {
     g.fillRect(0, 0, w, h);
 
     mu_begin(ctx);
-    if (mu_begin_window_ex(ctx, "Demo", mu_rect(20, 20, 320, 400), MU_OPT.MU_OPT_EXPANDED)) {
+    if (mu_begin_window_ex(ctx, "Demo", mu_rect(20, 20, 320, 400), MU_OPT.MU_OPT_EXPANDED+MU_OPT.MU_OPT_NOTITLE)) {
         mu_layout_row(ctx, 1, [-1], 0);
         mu_label(ctx, "Buttons:");
 
